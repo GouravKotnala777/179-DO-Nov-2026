@@ -1,0 +1,18 @@
+# What I did today
+# 1 hour 40 min - joined morning session
+# 2 hour - Kafka
+# 2 hours - kubernetes
+# 1 hour 30 min - terraform
+# 2 hour - introduction practice
+# 2 hour - practice english speaking with ChatGPT
+# 30 min - practiced for eveing session
+# 30 min - joined evening session
+
+
+
+## Tomorrow's Task
+# 2 hour - practice introduction according to DevSecOps
+# 2 hour - practice english speaking with ChatGPT
+# 2 hour - Helm
+# 1 hour - Kubernetes
+# 1 hour - ArgoCD
