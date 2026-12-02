@@ -1,0 +1,65 @@
+1. create EC2 instance
+  a. add ssh and http access rule of inbound/outbound in securitygroups
+  b. assing iam role
+
+2. connect linux terminal and install docker cli
+  a. mkdir Portfolio3
+  b. cd Portfolio3
+  c. git clone https://github.com/GouravKotnala777/portfolio-3-frontend
+  d. add Dockerfile to root folder
+  e. add nginx.conf file
+  f. .dockerignore file
+  g. cd ~/Portfolio3
+  h. docker build -t portfolio3 .
+  i. docker images
+  j. docker run -d  --name portfolio3-container   -p 80:80   --restart unless-stopped   portfolio3
+  k. docker ps
+
+--------------------------------- Dockerfile --------------------------------
+FROM node:22-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+FROM nginx:alpine
+RUN rm /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=builder /app/dist /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+=============================================================================
+--------------------------------- nginx.conf --------------------------------
+server {
+    listen 80;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+}
+=============================================================================
+--------------------------------- .dockerignore --------------------------------
+node_modules
+dist
+.git
+.gitignore
+README.md
+.env
+.env.*
+=============================================================================
+3. get EC2 instance public ip
+  a. curl ifconfig.me (suppose 13.210.126.5)
+4. open on browser http://13.210.126.5
+5. push image to DockerHub
+  a. docker login
+  b. docker tag portfolio3-image gouravkotnala/portfolio3:latest
+  c. docker push gouravkotnala/portfolio3:latest

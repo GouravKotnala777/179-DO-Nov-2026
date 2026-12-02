@@ -1,0 +1,15 @@
+# What I did today
+# 4 hour - Helm
+# 3 hours - kubernetes
+# 2 hour - introduction practice
+# 2 hour - practice english speaking with ChatGPT
+# 30 min - practiced for eveing session
+# 1 hour - joined evening orientation session
+
+
+
+## Tomorrow's Task
+# 1 hour - practice introduction according to DevSecOps
+# 2 hour - practice english speaking with ChatGPT
+# ? - i will containerize my full stack project and then add to a cluster using Helm, without Helm
+# 1 hour - terraform
